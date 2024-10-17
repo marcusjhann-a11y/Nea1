@@ -2,28 +2,41 @@ using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security.AccessControl;
-using System.Windows.Forms.Design.Behavior;
+using System.Threading.Tasks.Dataflow;
+using System.Windows.Forms.Design.Behavior; 
 using static System.Net.WebRequestMethods;
 namespace NEA1
 {
 
     public partial class Form1 : Form
     {
+        List<string> StockTickers = new List<string>();
+        static List<string> tickers = new List<string>();
         string strBody;
-        List<Stocks> StockHistory;
+        public Data d;
+        public List<string> tmpData;
+        static List<Stocks> StockHistory;
         public Form1()
         {
             InitializeComponent();
             strBody = string.Empty;
+            tickers.Add("apple");
+            tickers.Add("microsoft");
+            tmpData = new List<string>();
+            
         }
 
         private async void Form1_Load(object sender, EventArgs e)
-        {
-
-
+        {   
 
         }
-        private async void GetStockData(string ticker, int num)
+        private async void loadStocks()
+        {
+            GetStockData(tickers[0]);
+            // string[] tempStockData = tmpData.Split(',');
+
+        }
+        private async void GetStockData(string ticker) // int num)
         {
             var client = new HttpClient();
             // string name = Console.ReadLine();
@@ -43,17 +56,21 @@ namespace NEA1
                 response.EnsureSuccessStatusCode();
                 var body = await response.Content.ReadAsStringAsync();
                 strBody = body;
-                if (num != 9)
-                {
-                    cleanseData(num);
-                }
-                else
-                {
-                    string[] cleansedata = strBody.Split(',');
-                    string DateTime = cleansedata[9];
-                    string[] cleanseDate = DateTime.Split('"');
-                    rtbTest.Text = cleanseDate[3];
-                }
+                rtbTest.Text = strBody;
+                d = new Data(strBody);
+                // Testing individual stock value returns
+                //if (num != 9)
+                //{
+                //    cleanseData(num);
+                //}
+                //else
+                //{
+                //    string[] cleansedata = strBody.Split(',');
+                //    string DateTime = cleansedata[9];
+                //    string[] cleanseDate = DateTime.Split('"');
+                //    rtbTest.Text = cleanseDate[3];
+                //}
+
             }
         }
 
@@ -61,32 +78,41 @@ namespace NEA1
         {
             string[] cleansedata = strBody.Split(',');
             rtbTest.Text = cleansedata[num];
+
+
+            //StockHistory.Add(new Stocks(GetStockData(ticker, 5)))
         }
         private void PriceButton_Click(object sender, EventArgs e)
         {
             string ticker = txtStockName.Text;
             int num = 5;
-            GetStockData(ticker, num);
+            GetStockData(tickers[0]);
+
         }
 
         private void PerChangeButton_Click(object sender, EventArgs e)
         {
-            string ticker = txtStockName.Text;
-            int num = 7;
-            GetStockData(ticker, num);
+            //string ticker = txtStockName.Text;
+            //int num = 7;
+            //GetStockData(ticker);
+            tmpData.Add(d.AllData);
         }
 
         private void TimeButton_Click(object sender, EventArgs e)
         {
             string ticker = txtStockName.Text;
             int num = 9;
-            GetStockData(ticker, num);
+            GetStockData(ticker);
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
 
+        }
+        public void UpdateData()
+        {
+            
         }
     }
     class Stocks
@@ -95,13 +121,16 @@ namespace NEA1
         string StockTicker;
         double StockValue;
         string Time;
+        double Change;
         double PChange;
         string Date;
-        public Stocks(string StockName, double StockValue, string Time, double PChange, string Date)
+
+        public Stocks(string StockName, double StockValue, string Time, double Change, double PChange, string Date)
         {
             this.StockTicker = StockName;
             this.StockValue = StockValue;
             this.Time = Time;
+            this.Change = Change;
             this.PChange = PChange;
             this.Date = Date;
         }
@@ -109,11 +138,21 @@ namespace NEA1
         public string GetStockName() { return this.StockTicker; }
         public double GetStockValue() { return this.StockValue; }
         public string GetTime() { return this.Time;}
+        public double GetChange() { return this.Change;}
         public double GetPChange() { return this.PChange;}
         public string GetDate() { return this.Date;}
 
-
+        
 
     }
+    public class Data
+    {
+        public string AllData;
+        public Data(string allData)
+        {
+            AllData = allData;
+        }
+    }
+    
 
 }
