@@ -10,6 +10,7 @@ namespace NEA1
 
     public partial class Form1 : Form
     {
+        int removeMe = -99;
         List<string> StockTickers = new List<string>();
         static List<string> tickers = new List<string>();
         string strBody;
