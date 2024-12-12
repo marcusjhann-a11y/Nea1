@@ -35,6 +35,8 @@
             TimeButton = new Button();
             txtStockName = new TextBox();
             comboBox1 = new ComboBox();
+            button1 = new Button();
+            btnInterogateD = new Button();
             SuspendLayout();
             // 
             // rtbTest
@@ -72,7 +74,6 @@
             PerChangeButton.TabIndex = 3;
             PerChangeButton.Text = "%change";
             PerChangeButton.UseVisualStyleBackColor = true;
-            PerChangeButton.Click += PerChangeButton_Click;
             // 
             // TimeButton
             // 
@@ -82,7 +83,6 @@
             TimeButton.TabIndex = 4;
             TimeButton.Text = "Time updated";
             TimeButton.UseVisualStyleBackColor = true;
-            TimeButton.Click += TimeButton_Click;
             // 
             // txtStockName
             // 
@@ -99,13 +99,34 @@
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(121, 23);
             comboBox1.TabIndex = 6;
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(670, 304);
+            button1.Name = "button1";
+            button1.Size = new Size(75, 23);
+            button1.TabIndex = 7;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // btnInterogateD
+            // 
+            btnInterogateD.Location = new Point(670, 348);
+            btnInterogateD.Name = "btnInterogateD";
+            btnInterogateD.Size = new Size(75, 23);
+            btnInterogateD.TabIndex = 8;
+            btnInterogateD.Text = "button2";
+            btnInterogateD.UseVisualStyleBackColor = true;
+            btnInterogateD.Click += btnInterogateD_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnInterogateD);
+            Controls.Add(button1);
             Controls.Add(comboBox1);
             Controls.Add(txtStockName);
             Controls.Add(TimeButton);
@@ -129,5 +150,7 @@
         private Button TimeButton;
         private TextBox txtStockName;
         private ComboBox comboBox1;
+        private Button button1;
+        private Button btnInterogateD;
     }
 }
