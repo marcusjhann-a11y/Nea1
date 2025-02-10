@@ -37,6 +37,7 @@
             comboBox1 = new ComboBox();
             button1 = new Button();
             btnInterogateD = new Button();
+            btnDailyPriceChange = new Button();
             SuspendLayout();
             // 
             // rtbTest
@@ -120,11 +121,22 @@
             btnInterogateD.UseVisualStyleBackColor = true;
             btnInterogateD.Click += btnInterogateD_Click;
             // 
+            // btnDailyPriceChange
+            // 
+            btnDailyPriceChange.Location = new Point(12, 409);
+            btnDailyPriceChange.Name = "btnDailyPriceChange";
+            btnDailyPriceChange.Size = new Size(114, 29);
+            btnDailyPriceChange.TabIndex = 9;
+            btnDailyPriceChange.Text = "Daily Price Change";
+            btnDailyPriceChange.UseVisualStyleBackColor = true;
+            btnDailyPriceChange.Click += btnDailyPriceChange_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnDailyPriceChange);
             Controls.Add(btnInterogateD);
             Controls.Add(button1);
             Controls.Add(comboBox1);
@@ -152,5 +164,6 @@
         private ComboBox comboBox1;
         private Button button1;
         private Button btnInterogateD;
+        private Button btnDailyPriceChange;
     }
 }

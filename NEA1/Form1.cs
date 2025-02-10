@@ -124,7 +124,7 @@ namespace NEA1
         public void UpdateData()
         {
             string today = DateTime.Now.ToLongDateString();
-            string SQL = "SELECT Symbol FROM tblData WHERE Pdate =#"+today+"#;";
+            string SQL = "SELECT Symbol FROM tblData WHERE Pdate =#" + today + "#;";
             DataSet Tickers = new DataSet();
             Tickers = Database_Connect.dataConnect("NEA Database11", SQL);
             foreach (DataRow TickerRow in Tickers.Tables[0].Rows)
@@ -199,7 +199,12 @@ namespace NEA1
         {
 
         }
-     
+
+        private void btnDailyPriceChange_Click(object sender, EventArgs e)
+        {
+            Form frmPriceChange = new DailyPriceChange();
+            frmPriceChange.Show();
+        }
     }
 
 }
