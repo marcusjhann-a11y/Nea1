@@ -30,12 +30,14 @@ namespace NEA1
         {
             float z = high - currPrice;
             float x =currPrice-low;
-            float priceChangeMag = PriceChange.Range(-x, z); // change?
-            if (priceChangeMag != 0) { 
-                currPrice = currPrice + (PriceChange.NextSingle() * priceChangeMag);
-            }
-            lstPrices.Items.Add(currPrice);
-        }
+            
+            
+           // float priceChangeMag = PriceChange.Range(-x, z); // change?
+           // if (priceChangeMag != 0) { 
+            //    currPrice = currPrice + (PriceChange.NextSingle() * priceChangeMag);
+           // }
+           // lstPrices.Items.Add(currPrice);
+       }
 
         private void tmrDay_Tick(object sender, EventArgs e) 
         {

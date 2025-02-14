@@ -123,8 +123,11 @@ namespace NEA1
 
         public void UpdateData()
         {
-            string today = DateTime.Now.ToLongDateString();
-            string SQL = "SELECT Symbol FROM tblData WHERE Pdate =#" + today + "#;";
+            DateTime today = DateTime.Now;
+            today = new DateTime(2025, 2, 11);
+            string d = today.ToString("MM/dd/yyyy");
+            string SQL = "SELECT Symbol FROM tblData WHERE Pdate =#" + d + "#;";
+            // SQL = "SELECT tblData.*, tblData.Pdate FROM tblData WHERE Pdate=#2/11/2025#;";
             DataSet Tickers = new DataSet();
             Tickers = Database_Connect.dataConnect("NEA Database11", SQL);
             foreach (DataRow TickerRow in Tickers.Tables[0].Rows)
@@ -147,29 +150,29 @@ namespace NEA1
         class Stocks
         {
 
-            string StockTicker;
+            string Symbol;
             double StockValue;
-            string Time;
-            double Change;
-            double PChange;
-            string Date;
+            double Open;
+            double Close;
+            double High;
+            double Low;
 
-            public Stocks(string StockName, double StockValue, string Time, double Change, double PChange, string Date)
+            public Stocks(string Symbol, double StockValue,double Open, double Close, double High, double Low )
             {
-                this.StockTicker = StockName;
-                this.StockValue = StockValue;
-                this.Time = Time;
-                this.Change = Change;
-                this.PChange = PChange;
-                this.Date = Date;
+                this.Low = Low;
+                this.Symbol = Symbol;
+                this.StockValue = Open;
+                this.Open = Open;
+                this.Close = Close;
+                this.High = High;
             }
 
-            public string GetStockName() { return this.StockTicker; }
+            public string GetSymbol() { return this.Symbol; }
             public double GetStockValue() { return this.StockValue; }
-            public string GetTime() { return this.Time; }
-            public double GetChange() { return this.Change; }
-            public double GetPChange() { return this.PChange; }
-            public string GetDate() { return this.Date; }
+            public double GetOpen() { return this.Open; }
+            public double GetClose() { return this.Close; }
+            public double GetHigh() { return this.High; }
+            public double GetLow() { return this.Low; }
 
 
 
