@@ -28,124 +28,89 @@
         /// </summary>
         private void InitializeComponent()
         {
-            rtbTest = new RichTextBox();
+            textBox1 = new TextBox();
+            textBox2 = new TextBox();
             label1 = new Label();
-            PriceButton = new Button();
-            PerChangeButton = new Button();
-            TimeButton = new Button();
-            txtStockName = new TextBox();
-            comboBox1 = new ComboBox();
+            label2 = new Label();
+            linkLabel1 = new LinkLabel();
+            linkLabel2 = new LinkLabel();
             button1 = new Button();
-            btnInterogateD = new Button();
-            btnDailyPriceChange = new Button();
             SuspendLayout();
             // 
-            // rtbTest
+            // textBox1
             // 
-            rtbTest.Location = new Point(12, 12);
-            rtbTest.Name = "rtbTest";
-            rtbTest.Size = new Size(762, 244);
-            rtbTest.TabIndex = 0;
-            rtbTest.Text = "";
+            textBox1.Location = new Point(204, 169);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(183, 23);
+            textBox1.TabIndex = 0;
+            // 
+            // textBox2
+            // 
+            textBox2.Location = new Point(393, 169);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(183, 23);
+            textBox2.TabIndex = 1;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(35, 274);
+            label1.Location = new Point(204, 151);
             label1.Name = "label1";
-            label1.Size = new Size(110, 15);
-            label1.TabIndex = 1;
-            label1.Text = "enter a stock name ";
+            label1.Size = new Size(60, 15);
+            label1.TabIndex = 2;
+            label1.Text = "Username";
             // 
-            // PriceButton
+            // label2
             // 
-            PriceButton.Location = new Point(375, 280);
-            PriceButton.Name = "PriceButton";
-            PriceButton.Size = new Size(143, 37);
-            PriceButton.TabIndex = 2;
-            PriceButton.Text = "Price";
-            PriceButton.UseVisualStyleBackColor = true;
-            PriceButton.Click += PriceButton_Click;
+            label2.AutoSize = true;
+            label2.Location = new Point(393, 151);
+            label2.Name = "label2";
+            label2.Size = new Size(57, 15);
+            label2.TabIndex = 3;
+            label2.Text = "Password";
             // 
-            // PerChangeButton
+            // linkLabel1
             // 
-            PerChangeButton.Location = new Point(375, 325);
-            PerChangeButton.Name = "PerChangeButton";
-            PerChangeButton.Size = new Size(143, 37);
-            PerChangeButton.TabIndex = 3;
-            PerChangeButton.Text = "%change";
-            PerChangeButton.UseVisualStyleBackColor = true;
+            linkLabel1.AutoSize = true;
+            linkLabel1.Location = new Point(204, 204);
+            linkLabel1.Name = "linkLabel1";
+            linkLabel1.Size = new Size(95, 15);
+            linkLabel1.TabIndex = 4;
+            linkLabel1.TabStop = true;
+            linkLabel1.Text = "Forgot Password";
             // 
-            // TimeButton
+            // linkLabel2
             // 
-            TimeButton.Location = new Point(375, 368);
-            TimeButton.Name = "TimeButton";
-            TimeButton.Size = new Size(143, 37);
-            TimeButton.TabIndex = 4;
-            TimeButton.Text = "Time updated";
-            TimeButton.UseVisualStyleBackColor = true;
-            // 
-            // txtStockName
-            // 
-            txtStockName.Location = new Point(35, 308);
-            txtStockName.Name = "txtStockName";
-            txtStockName.Size = new Size(100, 23);
-            txtStockName.TabIndex = 5;
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "apple ", "microsoft" });
-            comboBox1.Location = new Point(165, 308);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 6;
+            linkLabel2.AutoSize = true;
+            linkLabel2.Location = new Point(393, 204);
+            linkLabel2.Name = "linkLabel2";
+            linkLabel2.Size = new Size(49, 15);
+            linkLabel2.TabIndex = 5;
+            linkLabel2.TabStop = true;
+            linkLabel2.Text = "Register";
+            linkLabel2.LinkClicked += linkLabel2_LinkClicked;
             // 
             // button1
             // 
-            button1.Location = new Point(670, 304);
+            button1.Location = new Point(582, 169);
             button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 7;
-            button1.Text = "button1";
+            button1.Size = new Size(89, 23);
+            button1.TabIndex = 6;
+            button1.Text = "Login";
             button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
-            // btnInterogateD
-            // 
-            btnInterogateD.Location = new Point(670, 348);
-            btnInterogateD.Name = "btnInterogateD";
-            btnInterogateD.Size = new Size(75, 23);
-            btnInterogateD.TabIndex = 8;
-            btnInterogateD.Text = "button2";
-            btnInterogateD.UseVisualStyleBackColor = true;
-            btnInterogateD.Click += btnInterogateD_Click;
-            // 
-            // btnDailyPriceChange
-            // 
-            btnDailyPriceChange.Location = new Point(12, 409);
-            btnDailyPriceChange.Name = "btnDailyPriceChange";
-            btnDailyPriceChange.Size = new Size(114, 29);
-            btnDailyPriceChange.TabIndex = 9;
-            btnDailyPriceChange.Text = "Daily Price Change";
-            btnDailyPriceChange.UseVisualStyleBackColor = true;
-            btnDailyPriceChange.Click += btnDailyPriceChange_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(btnDailyPriceChange);
-            Controls.Add(btnInterogateD);
             Controls.Add(button1);
-            Controls.Add(comboBox1);
-            Controls.Add(txtStockName);
-            Controls.Add(TimeButton);
-            Controls.Add(PerChangeButton);
-            Controls.Add(PriceButton);
+            Controls.Add(linkLabel2);
+            Controls.Add(linkLabel1);
+            Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(rtbTest);
+            Controls.Add(textBox2);
+            Controls.Add(textBox1);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
@@ -155,15 +120,12 @@
 
         #endregion
 
-        private RichTextBox rtbTest;
+        private TextBox textBox1;
+        private TextBox textBox2;
         private Label label1;
-        private Button PriceButton;
-        private Button PerChangeButton;
-        private Button TimeButton;
-        private TextBox txtStockName;
-        private ComboBox comboBox1;
+        private Label label2;
+        private LinkLabel linkLabel1;
+        private LinkLabel linkLabel2;
         private Button button1;
-        private Button btnInterogateD;
-        private Button btnDailyPriceChange;
     }
 }

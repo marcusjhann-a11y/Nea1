@@ -21,12 +21,14 @@ namespace NEA1
 
                 DataSet dataSet = new DataSet();
                 customerAdapter.Fill(dataSet, "DATA");
-                MessageBox.Show("Dataset Connected!");
+               // MessageBox.Show("Dataset Connected!");
+                con.Close();
                 return dataSet;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Dataset Failed!" + ex);
+                con.Close();
                 return null;
             }
         }
@@ -56,7 +58,7 @@ namespace NEA1
             try
             {
                 con.Open();
-                MessageBox.Show("Connected!", "Database Connection Status", MessageBoxButtons.OK);
+               // MessageBox.Show("Connected!", "Database Connection Status", MessageBoxButtons.OK);
                 return con;
             }
             catch (Exception ex)

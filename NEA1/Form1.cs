@@ -15,6 +15,7 @@ namespace NEA1
 
     public partial class Form1 : Form
     {
+
         List<string> StockTickers = new List<string>();
         static List<string> tickers = new List<string>();
         string strBody;
@@ -35,8 +36,7 @@ namespace NEA1
 
         private async void Form1_Load(object sender, EventArgs e)
         {
-            UpdateData();
-
+            
 
         }
         //private async void loadStocks()
@@ -135,6 +135,7 @@ namespace NEA1
                 StockTickers.Add(TickerRow.Field<string>("Symbol"));
             }
             MessageBox.Show("Finish");
+            
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -157,7 +158,7 @@ namespace NEA1
             double High;
             double Low;
 
-            public Stocks(string Symbol, double StockValue,double Open, double Close, double High, double Low )
+            public Stocks(string Symbol, double StockValue, double Open, double Close, double High, double Low)
             {
                 this.Low = Low;
                 this.Symbol = Symbol;
@@ -207,6 +208,16 @@ namespace NEA1
         {
             Form frmPriceChange = new DailyPriceChange();
             frmPriceChange.Show();
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+
         }
     }
 
