@@ -36,7 +36,7 @@ namespace NEA1
 
         private async void Form1_Load(object sender, EventArgs e)
         {
-            
+
 
         }
         //private async void loadStocks()
@@ -135,7 +135,7 @@ namespace NEA1
                 StockTickers.Add(TickerRow.Field<string>("Symbol"));
             }
             MessageBox.Show("Finish");
-            
+
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -209,7 +209,7 @@ namespace NEA1
             Form frmPriceChange = new DailyPriceChange();
             frmPriceChange.Show();
         }
-
+        
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
 
@@ -218,6 +218,11 @@ namespace NEA1
         private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
 
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            string sql = "INSERT INTO Users(UserForename,UserSurname,Username,CashAvailable) VALUES('" + textBox1.Text + "','" + textBox2.Text + "','" + System.Environment.UserName + "',500);";
         }
     }
 

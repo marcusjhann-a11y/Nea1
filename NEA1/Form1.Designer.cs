@@ -32,81 +32,62 @@
             textBox2 = new TextBox();
             label1 = new Label();
             label2 = new Label();
-            linkLabel1 = new LinkLabel();
-            linkLabel2 = new LinkLabel();
             button1 = new Button();
             SuspendLayout();
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(204, 169);
+            textBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            textBox1.Location = new Point(19, 31);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(183, 23);
             textBox1.TabIndex = 0;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(393, 169);
+            textBox2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            textBox2.Location = new Point(208, 31);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(183, 23);
             textBox2.TabIndex = 1;
             // 
             // label1
             // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label1.AutoSize = true;
-            label1.Location = new Point(204, 151);
+            label1.Location = new Point(19, 13);
             label1.Name = "label1";
-            label1.Size = new Size(60, 15);
+            label1.Size = new Size(59, 15);
             label1.TabIndex = 2;
-            label1.Text = "Username";
+            label1.Text = "Firstname";
             // 
             // label2
             // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label2.AutoSize = true;
-            label2.Location = new Point(393, 151);
+            label2.Location = new Point(208, 13);
             label2.Name = "label2";
-            label2.Size = new Size(57, 15);
+            label2.Size = new Size(54, 15);
             label2.TabIndex = 3;
-            label2.Text = "Password";
-            // 
-            // linkLabel1
-            // 
-            linkLabel1.AutoSize = true;
-            linkLabel1.Location = new Point(204, 204);
-            linkLabel1.Name = "linkLabel1";
-            linkLabel1.Size = new Size(95, 15);
-            linkLabel1.TabIndex = 4;
-            linkLabel1.TabStop = true;
-            linkLabel1.Text = "Forgot Password";
-            // 
-            // linkLabel2
-            // 
-            linkLabel2.AutoSize = true;
-            linkLabel2.Location = new Point(393, 204);
-            linkLabel2.Name = "linkLabel2";
-            linkLabel2.Size = new Size(49, 15);
-            linkLabel2.TabIndex = 5;
-            linkLabel2.TabStop = true;
-            linkLabel2.Text = "Register";
-            linkLabel2.LinkClicked += linkLabel2_LinkClicked;
+            label2.Text = "Surname";
             // 
             // button1
             // 
-            button1.Location = new Point(582, 169);
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button1.Location = new Point(397, 31);
             button1.Name = "button1";
             button1.Size = new Size(89, 23);
             button1.TabIndex = 6;
-            button1.Text = "Login";
+            button1.Text = "Register";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click_1;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(498, 85);
             Controls.Add(button1);
-            Controls.Add(linkLabel2);
-            Controls.Add(linkLabel1);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(textBox2);
@@ -124,8 +105,6 @@
         private TextBox textBox2;
         private Label label1;
         private Label label2;
-        private LinkLabel linkLabel1;
-        private LinkLabel linkLabel2;
         private Button button1;
     }
 }

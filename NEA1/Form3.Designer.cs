@@ -44,10 +44,10 @@
             bindingSource1 = new BindingSource(components);
             bindingSource2 = new BindingSource(components);
             formsPlot1 = new ScottPlot.WinForms.FormsPlot();
-            listBox1 = new ListBox();
             button5 = new Button();
             label7 = new Label();
             button6 = new Button();
+            label8 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
@@ -72,7 +72,7 @@
             button4.FlatStyle = FlatStyle.Flat;
             button4.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button4.ForeColor = SystemColors.ButtonFace;
-            button4.Location = new Point(3, 369);
+            button4.Location = new Point(3, 367);
             button4.Name = "button4";
             button4.Size = new Size(185, 116);
             button4.TabIndex = 3;
@@ -98,12 +98,13 @@
             button2.FlatStyle = FlatStyle.Flat;
             button2.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button2.ForeColor = SystemColors.ButtonFace;
-            button2.Location = new Point(3, 125);
+            button2.Location = new Point(3, 126);
             button2.Name = "button2";
             button2.Size = new Size(185, 116);
             button2.TabIndex = 1;
             button2.Text = "🔎 Search";
             button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
             // button1
             // 
@@ -111,7 +112,7 @@
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button1.ForeColor = SystemColors.ButtonFace;
-            button1.Location = new Point(3, 3);
+            button1.Location = new Point(3, 4);
             button1.Name = "button1";
             button1.Size = new Size(185, 116);
             button1.TabIndex = 0;
@@ -201,24 +202,15 @@
             formsPlot1.DisplayScale = 1F;
             formsPlot1.Location = new Point(191, 32);
             formsPlot1.Name = "formsPlot1";
-            formsPlot1.Size = new Size(458, 251);
+            formsPlot1.Size = new Size(501, 234);
             formsPlot1.TabIndex = 2;
-            // 
-            // listBox1
-            // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(799, 12);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(125, 49);
-            listBox1.TabIndex = 3;
-            listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
             // button5
             // 
             button5.BackColor = Color.SteelBlue;
             button5.Font = new Font("Segoe UI", 36F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button5.ForeColor = SystemColors.ButtonHighlight;
-            button5.Location = new Point(780, 179);
+            button5.Location = new Point(780, 10);
             button5.Name = "button5";
             button5.Size = new Size(156, 89);
             button5.TabIndex = 0;
@@ -242,12 +234,24 @@
             button6.BackColor = Color.SteelBlue;
             button6.Font = new Font("Segoe UI", 36F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button6.ForeColor = SystemColors.ButtonHighlight;
-            button6.Location = new Point(780, 274);
+            button6.Location = new Point(780, 105);
             button6.Name = "button6";
             button6.Size = new Size(156, 89);
             button6.TabIndex = 8;
             button6.Text = "SELL";
             button6.UseVisualStyleBackColor = false;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label8.ForeColor = SystemColors.ControlLight;
+            label8.Location = new Point(191, 0);
+            label8.Name = "label8";
+            label8.Size = new Size(68, 32);
+            label8.TabIndex = 9;
+            label8.Text = "AAPL";
+            label8.Click += label8_TextChanged;
             // 
             // Form3
             // 
@@ -255,15 +259,15 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(936, 498);
+            Controls.Add(label8);
             Controls.Add(button6);
             Controls.Add(label7);
             Controls.Add(button5);
-            Controls.Add(listBox1);
             Controls.Add(formsPlot1);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Name = "Form3";
-            Text = "Form3";
+            Text = " ";
             Load += Form3_Load;
             panel1.ResumeLayout(false);
             panel2.ResumeLayout(false);
@@ -291,9 +295,9 @@
         private BindingSource bindingSource1;
         private BindingSource bindingSource2;
         private ScottPlot.WinForms.FormsPlot formsPlot1;
-        private ListBox listBox1;
         private Button button5;
         private Label label7;
         private Button button6;
+        public Label label8;
     }
 }

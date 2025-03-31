@@ -15,6 +15,7 @@ namespace NEA1
         public Form2()
         {
             InitializeComponent();
+
         }
 
         private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -25,6 +26,26 @@ namespace NEA1
         private void label7_Click(object sender, EventArgs e)
         {
 
+        }
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+           Form3.label8.Text = listBox1.SelectedIndex.ToString();
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            listBox1.Items.Clear();
+            foreach (string s in Form3.StockTickers)
+            {
+                if (s.Contains(textBox1.Text.ToUpper())) { 
+                    listBox1.Items.Add(s);
+                }
+            }
+        }
+
+        private void Form2_Load(object sender, EventArgs e)
+        {
+            
         }
     }
 }

@@ -35,7 +35,15 @@ namespace NEA1
         {
             label6.Text = username;
             UpdateData();
-            listBox1.DataSource = StockTickers;
+            string sql = "SELECT CashAvailable FROM Users WHERE Username ='" + username + "';";
+            DataSet cashav = Database_Connect.dataConnect("NEADatabase11", sql);
+            if (cashav.Tables.Count <= 0)
+            {
+                Form frmRegister = new Form1();
+                frmRegister.Show();
+            } 
+            string ca = cashav.ToString();
+            double.TryParse(ca, out double Cash);
         }
         class Stocks
         {
@@ -82,12 +90,20 @@ namespace NEA1
         public void UpdateData()
         {
             DateTime today = DateTime.Now;
-            today = new DateTime(2025, 2, 11);
+            DataSet Tickers = new DataSet();
             string d = today.ToString("MM/dd/yyyy");
             string SQL = "SELECT Symbol FROM tblData WHERE Pdate =#" + d + "#;";
             // SQL = "SELECT tblData.*, tblData.Pdate FROM tblData WHERE Pdate=#2/11/2025#;";
-            DataSet Tickers = new DataSet();
+
             Tickers = Database_Connect.dataConnect("NEADatabase11", SQL);
+
+            while (Tickers == null)
+            {
+                today = today.Subtract(TimeSpan.FromDays(1));
+                d = today.ToString("MM/dd/yyyy");
+                SQL = "SELECT Symbol FROM tblData WHERE Pdate =#" + d + "#;";
+                Tickers = Database_Connect.dataConnect("NEADatabase11", SQL);
+            }
             foreach (DataRow TickerRow in Tickers.Tables[0].Rows)
             {
                 StockTickers.Add(TickerRow.Field<string>("Symbol"));
@@ -102,7 +118,7 @@ namespace NEA1
             string SQL = "SELECT * FROM tblData WHERE Pdate =#" + d + "#; AND ";
 
         }
-        List<string> StockTickers = new List<string>();
+        public static List<string> StockTickers = new List<string>();
         static List<string> tickers = new List<string>();
         string strBody;
         public List<Data> d = new List<Data>();
@@ -111,12 +127,14 @@ namespace NEA1
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            UpdateGraph(listBox1.Text);
+            
+            
         }
 
 
-        private void UpdateGraph(string ticker)
+        public void UpdateGraph(string ticker)
         {
+            label8.Text = ticker;
             formsPlot1.Reset();
             DataSet close = new DataSet();
             DateTime today = DateTime.Now;
@@ -160,6 +178,17 @@ namespace NEA1
         private void button5_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form2 Search = new Form2();
+            Search.Show();
+        }
+
+        private void label8_TextChanged(object sender, EventArgs e)
+        {
+            UpdateGraph(label8.Text);
         }
     }
 }
