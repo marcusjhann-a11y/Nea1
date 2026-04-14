@@ -67,5 +67,26 @@ namespace NEA1
                 return null;
             }
         }
+        public static void dataExecute(string database, string sql)
+        {
+            string connectionstring = "Provider=Microsoft.ACE.OLEDB.16.0;Data Source="
+                 + database + ".accdb";
+
+            using (OleDbConnection connection = new OleDbConnection(connectionstring))
+            {
+                try
+                {
+                    connection.Open();
+                    using (OleDbCommand command = new OleDbCommand(sql, connection))
+                    {
+                        command.ExecuteNonQuery(); // Execute command (no results expected)
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+            }
+        }
     }
 }

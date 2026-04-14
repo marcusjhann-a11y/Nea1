@@ -30,11 +30,14 @@
         {
             components = new System.ComponentModel.Container();
             panel1 = new Panel();
-            button4 = new Button();
+            TPFButton = new Button();
             button3 = new Button();
             button2 = new Button();
             button1 = new Button();
             panel2 = new Panel();
+            label11 = new Label();
+            label10 = new Label();
+            label9 = new Label();
             label6 = new Label();
             label5 = new Label();
             label4 = new Label();
@@ -48,6 +51,9 @@
             label7 = new Label();
             button6 = new Button();
             label8 = new Label();
+            button4 = new Button();
+            label12 = new Label();
+            label13 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
@@ -56,7 +62,7 @@
             // 
             // panel1
             // 
-            panel1.Controls.Add(button4);
+            panel1.Controls.Add(TPFButton);
             panel1.Controls.Add(button3);
             panel1.Controls.Add(button2);
             panel1.Controls.Add(button1);
@@ -66,18 +72,19 @@
             panel1.Size = new Size(191, 498);
             panel1.TabIndex = 0;
             // 
-            // button4
+            // TPFButton
             // 
-            button4.BackColor = Color.SteelBlue;
-            button4.FlatStyle = FlatStyle.Flat;
-            button4.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button4.ForeColor = SystemColors.ButtonFace;
-            button4.Location = new Point(3, 367);
-            button4.Name = "button4";
-            button4.Size = new Size(185, 116);
-            button4.TabIndex = 3;
-            button4.Text = "📈 Top Performing Stocks";
-            button4.UseVisualStyleBackColor = false;
+            TPFButton.BackColor = Color.SteelBlue;
+            TPFButton.FlatStyle = FlatStyle.Flat;
+            TPFButton.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            TPFButton.ForeColor = SystemColors.ButtonFace;
+            TPFButton.Location = new Point(3, 367);
+            TPFButton.Name = "TPFButton";
+            TPFButton.Size = new Size(185, 116);
+            TPFButton.TabIndex = 3;
+            TPFButton.Text = "📈 Top Performing Stocks";
+            TPFButton.UseVisualStyleBackColor = false;
+            TPFButton.Click += button4_Click;
             // 
             // button3
             // 
@@ -91,6 +98,7 @@
             button3.TabIndex = 2;
             button3.Text = "🎯 Portfolio Tracker";
             button3.UseVisualStyleBackColor = false;
+            button3.Click += button3_Click;
             // 
             // button2
             // 
@@ -108,7 +116,7 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.SteelBlue;
+            button1.BackColor = Color.DodgerBlue;
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button1.ForeColor = SystemColors.ButtonFace;
@@ -121,6 +129,9 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(label11);
+            panel2.Controls.Add(label10);
+            panel2.Controls.Add(label9);
             panel2.Controls.Add(label6);
             panel2.Controls.Add(label5);
             panel2.Controls.Add(label4);
@@ -132,6 +143,39 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(745, 131);
             panel2.TabIndex = 1;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label11.ForeColor = SystemColors.ButtonHighlight;
+            label11.Location = new Point(159, 91);
+            label11.Name = "label11";
+            label11.Size = new Size(74, 25);
+            label11.TabIndex = 13;
+            label11.Text = "change";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label10.ForeColor = SystemColors.ButtonHighlight;
+            label10.Location = new Point(159, 56);
+            label10.Name = "label10";
+            label10.Size = new Size(120, 25);
+            label10.TabIndex = 12;
+            label10.Text = "Assets Value:";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.ForeColor = SystemColors.ButtonHighlight;
+            label9.Location = new Point(159, 19);
+            label9.Name = "label9";
+            label9.Size = new Size(139, 25);
+            label9.TabIndex = 11;
+            label9.Text = "Cash Available:";
             // 
             // label6
             // 
@@ -240,6 +284,7 @@
             button6.TabIndex = 8;
             button6.Text = "SELL";
             button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
             // label8
             // 
@@ -253,12 +298,50 @@
             label8.Text = "AAPL";
             label8.Click += label8_TextChanged;
             // 
+            // button4
+            // 
+            button4.BackColor = Color.SteelBlue;
+            button4.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button4.ForeColor = SystemColors.ButtonHighlight;
+            button4.Location = new Point(820, 200);
+            button4.Name = "button4";
+            button4.Size = new Size(116, 33);
+            button4.TabIndex = 10;
+            button4.Text = "Refresh info";
+            button4.UseVisualStyleBackColor = false;
+            button4.Click += button4_Click_1;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label12.ForeColor = SystemColors.ButtonHighlight;
+            label12.Location = new Point(437, 297);
+            label12.Name = "label12";
+            label12.Size = new Size(139, 25);
+            label12.TabIndex = 15;
+            label12.Text = "Cash Available:";
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label13.ForeColor = SystemColors.ButtonHighlight;
+            label13.Location = new Point(191, 297);
+            label13.Name = "label13";
+            label13.Size = new Size(237, 25);
+            label13.TabIndex = 14;
+            label13.Text = "This current stock value is :";
+            // 
             // Form3
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(936, 498);
+            Controls.Add(label12);
+            Controls.Add(button4);
+            Controls.Add(label13);
             Controls.Add(label8);
             Controls.Add(button6);
             Controls.Add(label7);
@@ -281,7 +364,7 @@
         #endregion
 
         private Panel panel1;
-        private Button button4;
+        private Button TPFButton;
         private Button button3;
         private Button button2;
         private Button button1;
@@ -299,5 +382,11 @@
         private Label label7;
         private Button button6;
         public Label label8;
+        private Label label9;
+        private Label label10;
+        private Label label11;
+        private Button button4;
+        private Label label12;
+        private Label label13;
     }
 }

@@ -15,7 +15,7 @@ namespace NEA1
         public Form2()
         {
             InitializeComponent();
-
+            
         }
 
         private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -27,9 +27,10 @@ namespace NEA1
         {
 
         }
-        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        public void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-           Form3.label8.Text = listBox1.SelectedIndex.ToString();
+            Form3.ticker = listBox1.SelectedItem.ToString();
+            this.Close();
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -47,5 +48,6 @@ namespace NEA1
         {
             
         }
+
     }
 }

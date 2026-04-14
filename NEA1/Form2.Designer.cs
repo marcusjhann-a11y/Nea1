@@ -100,7 +100,7 @@
         private ErrorProvider errorProvider1;
         private ErrorProvider errorProvider2;
         private ErrorProvider errorProvider3;
-        private ListBox listBox1;
+        public ListBox listBox1;
         private TextBox textBox1;
     }
 }
